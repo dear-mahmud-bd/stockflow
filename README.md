@@ -1,3 +1,3 @@
-# StockFlow – Smart Inventory & Order Management System
+# StockFlow - Smart Inventory & Order Management System
 
 Work in progress.
