@@ -6,6 +6,7 @@ import { productsView } from "./views/productsView.js";
 import { inventoryView } from "./views/inventoryView.js";
 import { ordersView } from "./views/ordersView.js";
 import { activityView } from "./views/activityView.js";
+import { seedDemoOrdersIfEmpty } from "./services/demoOrders.js";
 
 const routes = {
   "#/dashboard": dashboardView,
@@ -16,6 +17,7 @@ const routes = {
 };
 
 seedIfEmpty();
+seedDemoOrdersIfEmpty();
 initShell();
 startRouter({
   routes,

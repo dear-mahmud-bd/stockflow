@@ -4,6 +4,7 @@ export const STORAGE_KEYS = Object.freeze({
   stockLog: 'stockflow:stock-log',
   activity: 'stockflow:activity',
   seeded: 'stockflow:seeded',
+  demoOrders: 'stockflow:demo-orders',
   theme: 'stockflow:theme',
 });
 
