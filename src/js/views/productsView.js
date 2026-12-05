@@ -1,12 +1,13 @@
-import { CATEGORIES } from "../config/constants.js";
-import { confirmDialog } from "../components/confirm.js";
-import { openModal } from "../components/modal.js";
-import { toast } from "../components/toast.js";
-import { productService, SORT_OPTIONS } from "../services/productService.js";
-import { debounce, escapeHtml, stateHtml } from "../utils/dom.js";
-import { BusinessError, ValidationError } from "../utils/errors.js";
-import { formatCurrency, formatNumber } from "../utils/format.js";
-import { getStockStatus, STOCK_STATUS_META } from "../utils/stock.js";
+import { CATEGORIES } from '../config/constants.js';
+import { clearErrors, reportError, showErrors } from '../components/form.js';
+import { confirmDialog } from '../components/confirm.js';
+import { openModal } from '../components/modal.js';
+import { toast } from '../components/toast.js';
+import { productService, SORT_OPTIONS } from '../services/productService.js';
+import { debounce, escapeHtml, stateHtml } from '../utils/dom.js';
+import { ValidationError } from '../utils/errors.js';
+import { formatCurrency, formatNumber } from '../utils/format.js';
+import { getStockStatus, STOCK_STATUS_META } from '../utils/stock.js';
 
 const ADD_BUTTON = `<button type="button" class="btn btn--primary" data-action="add"><i class="bi bi-plus-lg"></i> Add product</button>`;
 
@@ -132,38 +133,6 @@ function formHtml(product) {
     </form>`;
 }
 
-function clearErrors(form) {
-  form
-    .querySelectorAll(".field--invalid")
-    .forEach((el) => el.classList.remove("field--invalid"));
-  form.querySelectorAll(".field__error").forEach((el) => (el.textContent = ""));
-  form
-    .querySelectorAll("[aria-invalid]")
-    .forEach((el) => el.removeAttribute("aria-invalid"));
-}
-
-function showErrors(form, errors) {
-  let firstInput = null;
-  Object.entries(errors).forEach(([name, message]) => {
-    const field = form.querySelector(`[data-field="${name}"]`);
-    if (!field) return;
-    field.classList.add("field--invalid");
-    field.querySelector(".field__error").textContent = message;
-    const input = field.querySelector("input, select");
-    input?.setAttribute("aria-invalid", "true");
-    firstInput ??= input;
-  });
-  firstInput?.focus();
-}
-
-function reportError(err) {
-  if (err instanceof BusinessError) {
-    toast.error(err.message);
-  } else {
-    console.error(err);
-    toast.error("Something went wrong. Please try again.");
-  }
-}
 
 export const productsView = {
   title: "Products",

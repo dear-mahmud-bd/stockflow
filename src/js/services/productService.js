@@ -1,10 +1,11 @@
-import { ACTIVITY_TYPE, STOCK_LOG_TYPE } from '../config/constants.js';
+import { ACTIVITY_TYPE } from '../config/constants.js';
 import { db } from '../store/db.js';
 import { BusinessError, ValidationError } from '../utils/errors.js';
 import { formatCurrency } from '../utils/format.js';
 import { uid } from '../utils/id.js';
 import { hasErrors, validateProduct } from '../utils/validators.js';
 import { activityService } from './activityService.js';
+import { inventoryService } from './inventoryService.js';
 
 export const SORT_OPTIONS = Object.freeze([
   { value: 'name-asc', label: 'Name: A to Z', compare: (a, b) => a.name.localeCompare(b.name) },
@@ -64,19 +65,7 @@ export const productService = {
     products.push(product);
     db.products.save(products);
 
-    // Commit 6-e eta inventoryService-e move hobe
-    const log = db.stockLog.all();
-    log.push({
-      id: uid('log'),
-      productId: product.id,
-      type: STOCK_LOG_TYPE.INITIAL,
-      qty: product.stock,
-      before: 0,
-      after: product.stock,
-      reason: 'Initial stock',
-      at: now,
-    });
-    db.stockLog.save(log);
+    inventoryService.recordInitialStock(product);
 
     activityService.log(
       ACTIVITY_TYPE.PRODUCT_CREATED,

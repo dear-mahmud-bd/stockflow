@@ -18,7 +18,7 @@ function hasMaxTwoDecimals(n) {
   return Math.abs(n * 100 - Math.round(n * 100)) < 1e-6;
 }
 
-function checkWholeNumber(raw, label, max) {
+export function checkWholeNumber(raw, label, max) {
   const n = toNumber(raw);
   if (Number.isNaN(n)) return { error: `${label} is required.` };
   if (!Number.isInteger(n))
