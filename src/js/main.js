@@ -1,32 +1,24 @@
-const sidebar = document.getElementById("sidebar");
-const overlay = document.getElementById("overlay");
-const menuBtn = document.getElementById("menuBtn");
-const pageTitle = document.getElementById("pageTitle");
-const links = document.querySelectorAll(".nav__link");
+import { initShell } from "./components/shell.js";
+import { startRouter } from "./router.js";
+import { seedIfEmpty } from "./store/seed.js";
+import { dashboardView } from "./views/dashboardView.js";
+import { productsView } from "./views/productsView.js";
+import { inventoryView } from "./views/inventoryView.js";
+import { ordersView } from "./views/ordersView.js";
+import { activityView } from "./views/activityView.js";
 
-function openMenu() {
-  sidebar.classList.add("open");
-  overlay.classList.add("show");
-}
+const routes = {
+  "#/dashboard": dashboardView,
+  "#/products": productsView,
+  "#/inventory": inventoryView,
+  "#/orders": ordersView,
+  "#/activity": activityView,
+};
 
-function closeMenu() {
-  sidebar.classList.remove("open");
-  overlay.classList.remove("show");
-}
-
-function syncActiveLink() {
-  const hash = location.hash || "#/dashboard";
-  links.forEach((link) => {
-    const active = link.getAttribute("href") === hash;
-    link.classList.toggle("active", active);
-    if (active) pageTitle.textContent = link.textContent.trim();
-  });
-}
-
-menuBtn.addEventListener("click", openMenu);
-overlay.addEventListener("click", closeMenu);
-links.forEach((link) => link.addEventListener("click", closeMenu));
-window.addEventListener("hashchange", syncActiveLink);
-document.addEventListener("keydown", (e) => e.key === "Escape" && closeMenu());
-
-syncActiveLink();
+seedIfEmpty();
+initShell();
+startRouter({
+  routes,
+  outlet: document.getElementById("app"),
+  titleEl: document.getElementById("pageTitle"),
+});
