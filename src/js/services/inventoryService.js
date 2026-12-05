@@ -164,7 +164,7 @@ function adjust(input) {
 
   activityService.log(
     ACTIVITY_TYPE.STOCK_ADJUSTED,
-    `Stock ${isIncrease ? "increased" : "decreased"}: ${product.name} ${entry.before} → ${entry.after} (${delta > 0 ? "+" : ""}${delta})${reason ? ` – ${reason}` : ""}`,
+    `Stock ${isIncrease ? "increased" : "decreased"}: ${product.name} ${entry.before} → ${entry.after} (${delta > 0 ? "+" : ""}${delta})${reason ? ` - ${reason}` : ""}`,
   );
   return { entry, product: result.products[0] };
 }

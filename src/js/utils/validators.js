@@ -54,7 +54,7 @@ export function validateProduct(input, { includeStock = true } = {}) {
   if (!values.sku) errors.sku = "SKU is required.";
   else if (!SKU_PATTERN.test(values.sku)) {
     errors.sku =
-      "SKU must be 2–30 characters: letters, numbers, hyphen or underscore.";
+      "SKU must be 2-30 characters: letters, numbers, hyphen or underscore.";
   }
 
   values.category = String(input.category ?? "").trim();

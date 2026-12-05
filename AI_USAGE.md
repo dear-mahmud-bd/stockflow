@@ -95,22 +95,22 @@ Decisions where the assessment was open (also documented in README):
 
 | # | Test | Expected | Result |
 |---|------|----------|--------|
-| 1 | Create order with qty > stock | Error shown, stock unchanged, no order created | [ ] ____ |
-| 2 | Order with 2 products where 1 is short | Nothing deducted for either product | [ ] ____ |
-| 3 | Create valid order | Stock reduces, activity logged, dashboard updates | [ ] ____ |
-| 4 | Cancel an order | Stock restored, status Cancelled, activity logged | [ ] ____ |
-| 5 | Cancel same order again (also via a second tab) | Error, stock not restored twice | [ ] ____ |
-| 6 | Move completed order to Pending | Blocked, no button offered | [ ] ____ |
-| 7 | Decrease stock below 0 in Inventory | Blocked with message | [ ] ____ |
-| 8 | Change product price after an order | Old order total unchanged | [ ] ____ |
-| 9 | Delete a product used in an order | Blocked | [ ] ____ |
-| 10 | Duplicate SKU in different case | Rejected | [ ] ____ |
-| 11 | Refresh the page | All data persists | [ ] ____ |
-| 12 | Dashboard after cancel | Revenue and top-selling exclude it | [ ] ____ |
-| 13 | Enter `<img src=x onerror=alert(1)>` as customer name | Shown as text, no alert | [ ] ____ |
-| 14 | Dark mode toggle, then refresh | Theme persists, no white flash | [ ] ____ |
-| 15 | 360px / 768px / 1024px widths | Layout works, tables become cards on mobile | [ ] ____ |
-| 16 | CSV export opened in Excel | Correct columns, filtered rows only | [ ] ____ |
+| 1 | Create order with qty > stock | Error shown, stock unchanged, no order created | [ okay ] |
+| 2 | Order with 2 products where 1 is short | Nothing deducted for either product | [ okay ] |
+| 3 | Create valid order | Stock reduces, activity logged, dashboard updates | [ okay ] |
+| 4 | Cancel an order | Stock restored, status Cancelled, activity logged | [ okay ] |
+| 5 | Cancel same order again (also via a second tab) | Error, stock not restored twice | [ okay ] |
+| 6 | Move completed order to Pending | Blocked, no button offered | [ okay ] |
+| 7 | Decrease stock below 0 in Inventory | Blocked with message | [ okay ] |
+| 8 | Change product price after an order | Old order total unchanged | [ okay ] |
+| 9 | Delete a product used in an order | Blocked | [ okay ] |
+| 10 | Duplicate SKU in different case | Rejected | [ okay ] |
+| 11 | Refresh the page | All data persists | [ okay ] |
+| 12 | Dashboard after cancel | Revenue and top-selling exclude it | [ okay ] |
+| 13 | Enter `<img src=x onerror=alert(1)>` as customer name | Shown as text, no alert | [ okay ] |
+| 14 | Dark mode toggle, then refresh | Theme persists, no white flash | [ okay ] |
+| 15 | 360px / 768px / 1024px widths | Layout works, tables become cards on mobile | [ okay ] |
+| 16 | CSV export opened in Excel | Correct columns, filtered rows only | [ okay ] |
 
 ## 7. What I learned / can explain in the interview
 
