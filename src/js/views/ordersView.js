@@ -12,22 +12,10 @@ import {
   formatDateTime,
   formatNumber,
 } from "../utils/format.js";
+import { statusBadge, statusLabel } from "../utils/orderStatus.js";
 
 const NEW_ORDER_BUTTON = `<button type="button" class="btn btn--primary" data-action="new"><i class="bi bi-plus-lg"></i> New order</button>`;
 
-const STATUS_META = Object.freeze({
-  pending: { label: "Pending", badge: "warning" },
-  processing: { label: "Processing", badge: "info" },
-  shipped: { label: "Shipped", badge: "primary" },
-  completed: { label: "Completed", badge: "success" },
-  cancelled: { label: "Cancelled", badge: "danger" },
-});
-
-const statusBadge = (status) => {
-  const meta = STATUS_META[status] ?? { label: status, badge: "neutral" };
-  return `<span class="badge badge--${meta.badge}">${escapeHtml(meta.label)}</span>`;
-};
-const statusLabel = (status) => STATUS_META[status]?.label ?? status;
 const countUnits = (items) => items.reduce((sum, i) => sum + i.qty, 0);
 
 function skeletonHtml() {
