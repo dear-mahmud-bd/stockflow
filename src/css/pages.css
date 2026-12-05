@@ -132,3 +132,65 @@
     flex: 1 1 100%;
   }
 }
+
+/* Activity log */
+.activity {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.activity__item {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+.activity__item:last-child {
+  border-bottom: 0;
+}
+.activity__icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.activity__icon--success {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.activity__icon--info {
+  background: var(--info-soft);
+  color: var(--info);
+}
+.activity__icon--warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.activity__icon--danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.activity__body {
+  min-width: 0;
+}
+.activity__text {
+  margin: 0 0 2px;
+  overflow-wrap: anywhere;
+}
+.activity__time {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-4);
+}
