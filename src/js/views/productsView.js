@@ -1,15 +1,28 @@
-import { CATEGORIES } from '../config/constants.js';
-import { clearErrors, reportError, showErrors } from '../components/form.js';
-import { confirmDialog } from '../components/confirm.js';
-import { openModal } from '../components/modal.js';
-import { toast } from '../components/toast.js';
-import { productService, SORT_OPTIONS } from '../services/productService.js';
-import { debounce, escapeHtml, stateHtml } from '../utils/dom.js';
-import { ValidationError } from '../utils/errors.js';
-import { formatCurrency, formatNumber } from '../utils/format.js';
-import { getStockStatus, STOCK_STATUS_META } from '../utils/stock.js';
+import { CATEGORIES } from "../config/constants.js";
+import { clearErrors, reportError, showErrors } from "../components/form.js";
+import { confirmDialog } from "../components/confirm.js";
+import { openModal } from "../components/modal.js";
+import { toast } from "../components/toast.js";
+import { productService, SORT_OPTIONS } from "../services/productService.js";
+import { debounce, escapeHtml, stateHtml } from "../utils/dom.js";
+import { ValidationError } from "../utils/errors.js";
+import { formatCurrency, formatNumber } from "../utils/format.js";
+import { getStockStatus, STOCK_STATUS_META } from "../utils/stock.js";
+import { csvFilename, downloadCsv, toCsv } from "../utils/csv.js";
 
 const ADD_BUTTON = `<button type="button" class="btn btn--primary" data-action="add"><i class="bi bi-plus-lg"></i> Add product</button>`;
+
+const EXPORT_BUTTON = `<button type="button" class="btn btn--secondary" data-action="export"><i class="bi bi-download"></i> Export CSV</button>`;
+
+const PRODUCT_CSV_COLUMNS = [
+  { label: "Name", value: (p) => p.name },
+  { label: "SKU", value: (p) => p.sku },
+  { label: "Category", value: (p) => p.category },
+  { label: "Price", value: (p) => p.price },
+  { label: "Stock", value: (p) => p.stock },
+  { label: "Low-stock threshold", value: (p) => p.lowStockThreshold },
+  { label: "Status", value: (p) => STOCK_STATUS_META[getStockStatus(p)].label },
+];
 
 function skeletonHtml() {
   return Array.from(
@@ -133,7 +146,6 @@ function formHtml(product) {
     </form>`;
 }
 
-
 export const productsView = {
   title: "Products",
 
@@ -144,7 +156,7 @@ export const productsView = {
       <section class="page" id="productsPage">
         <div class="page-header">
           <p class="page-header__sub">Manage your catalog, pricing and SKUs.</p>
-          ${ADD_BUTTON}
+          <div class="page-header__actions">${EXPORT_BUTTON}${ADD_BUTTON}</div>
         </div>
 
         <div class="toolbar">
@@ -200,6 +212,20 @@ export const productsView = {
         return;
       }
       results.innerHTML = tableHtml(products);
+    }
+
+    // Jeta screen-e dekhchho (search/filter/sort shoho) seta-i export hoy
+    function exportCsv() {
+      const products = productService.list(state);
+      if (products.length === 0) {
+        toast.info("No products to export.");
+        return;
+      }
+      downloadCsv(
+        csvFilename("products"),
+        toCsv(products, PRODUCT_CSV_COLUMNS),
+      );
+      toast.success(`Exported ${products.length} products.`);
     }
 
     function resetFilters() {
@@ -287,6 +313,7 @@ export const productsView = {
       const { action, id } = btn.dataset;
 
       if (action === "add") openProductForm();
+      else if (action === "export") exportCsv();
       else if (action === "clear") resetFilters();
       else if (action === "delete") handleDelete(id);
       else if (action === "edit") {

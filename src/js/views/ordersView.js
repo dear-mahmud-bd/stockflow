@@ -13,8 +13,24 @@ import {
   formatNumber,
 } from "../utils/format.js";
 import { statusBadge, statusLabel } from "../utils/orderStatus.js";
+import { csvFilename, downloadCsv, toCsv } from "../utils/csv.js";
 
 const NEW_ORDER_BUTTON = `<button type="button" class="btn btn--primary" data-action="new"><i class="bi bi-plus-lg"></i> New order</button>`;
+const EXPORT_BUTTON = `<button type="button" class="btn btn--secondary" data-action="export"><i class="bi bi-download"></i> Export CSV</button>`;
+
+const ORDER_CSV_COLUMNS = [
+  { label: "Order", value: (o) => o.orderNumber },
+  { label: "Customer", value: (o) => o.customerName },
+  { label: "Email", value: (o) => o.customerEmail },
+  { label: "Status", value: (o) => statusLabel(o.status) },
+  {
+    label: "Items",
+    value: (o) => o.items.map((i) => `${i.name} x${i.qty}`).join("; "),
+  },
+  { label: "Units", value: (o) => countUnits(o.items) },
+  { label: "Total", value: (o) => o.total },
+  { label: "Placed at", value: (o) => o.createdAt },
+];
 
 const countUnits = (items) => items.reduce((sum, i) => sum + i.qty, 0);
 
@@ -240,7 +256,7 @@ export const ordersView = {
       <section class="page" id="ordersPage">
         <div class="page-header">
           <p class="page-header__sub">Create orders, track their status and cancel when needed.</p>
-          ${NEW_ORDER_BUTTON}
+          <div class="page-header__actions">${EXPORT_BUTTON}${NEW_ORDER_BUTTON}</div>
         </div>
 
         <div class="toolbar">
@@ -300,6 +316,16 @@ export const ordersView = {
         return;
       }
       results.innerHTML = tableHtml(orders);
+    }
+
+    function exportCsv() {
+      const orders = orderService.list(state);
+      if (orders.length === 0) {
+        toast.info("No orders to export.");
+        return;
+      }
+      downloadCsv(csvFilename("orders"), toCsv(orders, ORDER_CSV_COLUMNS));
+      toast.success(`Exported ${orders.length} orders.`);
     }
 
     function resetFilters() {
@@ -517,6 +543,7 @@ export const ordersView = {
       if (!btn) return;
       const { action, id } = btn.dataset;
       if (action === "new") openCreateForm();
+      else if (action === "export") exportCsv();
       else if (action === "view") openDetails(id);
       else if (action === "clear") resetFilters();
     });

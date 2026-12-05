@@ -338,3 +338,17 @@ a.stat-card {
     padding: var(--space-4);
   }
 }
+
+/* Page header actions (Export + Add) */
+.page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .page-header__actions .btn {
+    flex: 1 1 0;
+    width: auto;
+  }
+}

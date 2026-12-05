@@ -7,6 +7,7 @@ import { inventoryView } from "./views/inventoryView.js";
 import { ordersView } from "./views/ordersView.js";
 import { activityView } from "./views/activityView.js";
 import { seedDemoOrdersIfEmpty } from "./services/demoOrders.js";
+import { initTheme } from "./components/theme.js";
 
 const routes = {
   "#/dashboard": dashboardView,
@@ -19,6 +20,7 @@ const routes = {
 seedIfEmpty();
 seedDemoOrdersIfEmpty();
 initShell();
+initTheme(document.getElementById("topbarActions"));
 startRouter({
   routes,
   outlet: document.getElementById("app"),
